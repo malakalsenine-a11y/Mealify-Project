@@ -1,0 +1,1222 @@
+/* Global Styles Start */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+
+
+section {
+    height: auto;
+    padding: 60px 0;
+
+}
+
+li {
+
+    list-style: none;
+
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+
+.container {
+    width: 70%;
+    margin: 0 auto;
+
+
+}
+
+/* Global Styles END */
+
+
+/*Navbar Style Start */
+
+.navbar {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    background-color: #fff !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s;
+    padding: 10px 0;
+}
+
+.navbar .navbar-brand {
+    font-family: "open sans", sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #37373f !important;
+    position: relative;
+}
+
+.navbar .navbar-brand::after {
+    content: ".";
+    color: red;
+    font-size: 36px;
+    position: absolute;
+    right: -10px;
+    top: 0;
+}
+
+.navbar .navbar-nav {
+    gap: 25px;
+}
+
+.navbar .nav-link {
+    font-family: "open sans", sans-serif;
+    font-size: 20px;
+    color: #7f7f90 !important;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s;
+}
+
+.navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #ce1212;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover::after {
+    width: 100%;
+}
+
+.navbar .nav-link:hover {
+    color: #37373f !important;
+}
+
+/* =================== Theme Toggle / Dark Mode =================== */
+
+/* اخفاء الـ checkbox */
+#dark-mode-toggle {
+    display: none;
+}
+
+/* شكل أيقونة التبديل */
+.theme-label {
+    cursor: pointer;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+}
+
+/* الشمس مخفية بالبداية */
+.theme-label .fa-sun {
+    display: none;
+}
+
+/* تبديل الايقونات عند الضغط */
+#dark-mode-toggle:checked+.theme-label .fa-moon {
+    display: none;
+    /* اخفي الهلال */
+}
+
+#dark-mode-toggle:checked+.theme-label .fa-sun {
+    display: inline-block;
+    /* اظهر الشمس */
+}
+
+/* تفعيل Dark Mode على كل الصفحة */
+body:has(#dark-mode-toggle:checked),
+body:has(#dark-mode-toggle:checked) header,
+body:has(#dark-mode-toggle:checked) section,
+body:has(#dark-mode-toggle:checked) footer,
+body:has(#dark-mode-toggle:checked) nav.navbar {
+    background-color: #252525 !important;
+    color: #ededed !important;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Logo */
+body:has(#dark-mode-toggle:checked) .navbar-brand {
+    color: #ffffff !important;
+}
+
+/* النقطة بعد Mealify */
+body:has(#dark-mode-toggle:checked) .navbar-brand::after {
+    content: ".";
+    color: #c17e1f;
+    /* برتقالي */
+    margin-left: 5px;
+}
+
+/* الروابط الرئيسية */
+body:has(#dark-mode-toggle:checked) .navbar-nav .nav-link {
+    color: #9f9f9f;
+    position: relative;
+    transition: color 0.3s;
+}
+
+/* عند المرور بالماوس */
+body:has(#dark-mode-toggle:checked) .navbar-nav .nav-link:hover {
+    color: #ffffff !important;
+}
+
+/* الخط السفلي عند hover */
+body:has(#dark-mode-toggle:checked) .navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #c17e1f;
+    transition: 0.3s;
+}
+
+body:has(#dark-mode-toggle:checked) .navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+/* ألوان الأزرار عند Dark Mode */
+body:has(#dark-mode-toggle:checked) .btn,
+body:has(#dark-mode-toggle:checked) button {
+    background-color: #c17e1f !important;
+    border-color: #c17e1f !important;
+    color: #171717 !important;
+    transition: 0.3s ease-in-out;
+}
+
+
+body:has(#dark-mode-toggle:checked) .home-text h1 {
+    color: #ffffff !important;
+}
+
+body:has(#dark-mode-toggle:checked) .home-text b {
+    color: #9f9f9f !important;
+}
+
+body:has(#dark-mode-toggle:checked) #chefs h3 {
+    color: #9f9f9f !important;
+    /* كلمة Chefs */
+}
+
+body:has(#dark-mode-toggle:checked) #chefs .section-title span {
+    color: #c17e1f !important;
+    /* كلمة Professional */
+}
+
+
+
+body:has(#dark-mode-toggle:checked) #gallery h3 {
+    color: #9f9f9f !important;
+    /* كلمة GALLERY */
+}
+
+body:has(#dark-mode-toggle:checked) #gallery .section-title span {
+    color: #c17e1f !important;
+    /* كلمة Our Gallery */
+}
+
+
+
+body:has(#dark-mode-toggle:checked) #contact h3 {
+    color: #9f9f9f !important;
+    /* كلمة CONTACT */
+}
+
+body:has(#dark-mode-toggle:checked) #contact h2 span {
+    color: #c17e1f !important;
+    /* كلمة Contact Us */
+}
+
+
+/* ألوان البطاقات */
+body:has(#dark-mode-toggle:checked) .card,
+body:has(#dark-mode-toggle:checked) .chef-card {
+    background-color: #1E1E1E !important;
+    color: #ffffff !important;
+    border: none;
+    transition: all 0.3s ease-in-out;
+
+}
+
+/* H3 داخل البطاقات */
+body:has(#dark-mode-toggle:checked) .chef-card h3 {
+    color: #ffffff !important;
+}
+
+/* P داخل البطاقات */
+body:has(#dark-mode-toggle:checked) .chef-card p {
+    color: #9f9f9f !important;
+}
+
+/* ألوان المدخلات (input, textarea) */
+
+body:has(#dark-mode-toggle:checked) .contact-form {
+    background-color: #000000 !important;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+body:has(#dark-mode-toggle:checked) .contact-form input,
+body:has(#dark-mode-toggle:checked) .contact-form textarea {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #444 !important;
+    opacity: 1 !important;
+
+}
+
+body:has(#dark-mode-toggle:checked) .contact-form button {
+    background-color: #c17e1f !important;
+    color: #ffffff !important;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+body:has(#dark-mode-toggle:checked) .info-box {
+    background-color: #000000 !important;
+    border-radius: 10px;
+    padding: 15px;
+    transition: 0.3s ease-in-out;
+
+}
+
+body:has(#dark-mode-toggle:checked) .info-box h3 {
+    color: #cdcdcd !important;
+}
+
+body:has(#dark-mode-toggle:checked) .info-box p {
+    color: #ffffff !important;
+}
+
+/* الدائرة حول الأيقونات */
+body:has(#dark-mode-toggle:checked) .info-box .icon {
+    background-color: #c17e1f !important;
+    color: #ffffff;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+/* ألوان النصوص داخل placeholder */
+body:has(#dark-mode-toggle:checked) input::placeholder,
+body:has(#dark-mode-toggle:checked) textarea::placeholder {
+    color: #cdcdcd !important;
+}
+
+body:has(#dark-mode-toggle:checked) .footer .red-icon {
+    color: #c17e1f !important;
+    padding: 8px;
+    display: inline-block;
+    font-size: 16px;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+    .navbar .navbar-nav {
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 575px) {
+    .navbar .navbar-brand {
+        font-size: 28px;
+    }
+
+    .navbar .nav-link {
+        font-size: 18px;
+    }
+}
+
+
+
+
+
+/* Navbar  Section End*/
+
+
+/* Home Section Start */
+.home {
+    background-color: #eeeeee;
+    padding: 150px 0 100px 0;
+
+}
+
+.home .row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.home-text h1 {
+    font-size: 50px;
+    line-height: 1.1;
+    font-family: " sans-serif";
+    color: #37373f;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.home-text p {
+    font-size: 20px;
+    color: #7f7f90 !important;
+    font-family: "open sans";
+    margin: 30px 0;
+    line-height: 1.6;
+}
+
+/* Buttons Group */
+.btns-group {
+    font-family: "open sans";
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* Book a Table Button */
+.btn-primary {
+    font-family: "Open Sans";
+    background-color: #ce1212;
+    border: none;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 0 50px 50px 50px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #a00f0f;
+}
+
+/* Video Button */
+
+.video-btn {
+    display: flex;
+    align-items: center;
+    transition: all 0.8s;
+}
+
+.play-circle {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(90deg, #ce1212 50%, transparent 50%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.play-circle::after {
+    content: "";
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    background-color: white;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.play-circle i {
+    color: #ce1212;
+    font-size: 18px;
+    position: relative;
+    z-index: 2;
+}
+
+
+.video-text {
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+
+
+
+.video-btn:hover .play-circle i {
+    color: white;
+}
+
+.video-btn:hover .video-text {
+    color: #ce1212;
+}
+
+/* Home Image Hover Animation */
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.home-img img:hover {
+    animation: shake 0.5s infinite;
+}
+
+
+
+/* Home Section end */
+
+/* chefs Section start */
+.chefs {
+    padding: 100px 0;
+    text-align: center;
+    background-color: #fff;
+}
+
+h3 {
+    font-size: 24px;
+    color: #7f7f90;
+    font-family: "open sans";
+}
+
+.section-title h2 {
+    font-size: 40px;
+    font-family: "Amatic SC", "sans-serif";
+
+}
+
+.section-title span {
+    color: #ce1212;
+    font-size: 40px;
+    font-family: "sans-serif";
+}
+
+.chefs-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.chef-card {
+    width: 350px;
+    justify-content: space-between;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.chef-card:hover {
+    transform: translateY(-10px);
+}
+
+/* Chef Image */
+.chef-img {
+    position: relative;
+    overflow: hidden;
+}
+
+.chef-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.chef-card:hover .chef-img img {
+    transform: scale(1.1);
+    /* zoom effect */
+}
+
+/* Social Bar */
+.social-bar {
+    position: absolute;
+    right: -50px;
+    /* خارج الصورة */
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: right 0.3s;
+    background-color: rgba(255, 255, 255, 0.02);
+    /* شفاف */
+    padding: 5px;
+    border-radius: 8px;
+}
+
+.chef-card:hover .social-bar {
+    right: 10px;
+    /* يظهر عند Hover */
+}
+
+.social-bar a {
+    background-color: transparent;
+    /* شفاف خلف الأيقونة */
+    color: #37373f;
+    /* لون رصاصي */
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: color 0.3s, transform 0.3s;
+}
+
+
+
+/* Chef Info */
+.chef-info {
+    padding: 20px;
+}
+
+.chef-info h3 {
+    font-size: 20px;
+    /* أكبر */
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #000000;
+    font-family: "open sans";
+}
+
+.chef-info p {
+    font-size: 18px;
+    color: #000000;
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .chefs-grid {
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 575px) {
+    .chefs-grid {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .chef-card {
+        width: 90%;
+    }
+
+    .social-bar {
+        right: 10px;
+        top: auto;
+        bottom: 10px;
+        flex-direction: row;
+    }
+
+    .social-bar a {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+/* chefs Section End */
+
+/* gallery Section start */
+
+
+.gallery {
+    padding: 70px 0;
+    background: #f2f2f2;
+}
+
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 50px;
+}
+
+.section-title span {
+    color: #ce1212;
+}
+
+/* Grid */
+.gallery-grid {
+    display: flex;
+    gap: 15px;
+}
+
+/* Columns */
+.gallery-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.section-title {
+    margin-top: 20px;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+h3 {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #7f7f7f;
+    text-align: center;
+
+
+}
+
+
+.section-title h2 {
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.section-title h2 span {
+    color: #ce1212;
+}
+
+/* Items */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    height: 240px;
+}
+
+.gallery-item.small {
+    height: 250px;
+}
+
+.gallery-item.medium {
+    height: 320px;
+}
+
+
+.gallery-item.tall {
+    height: 600px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+/* Overlay from bottom */
+.overlay {
+    position: absolute;
+    left: 0;
+    bottom: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    transition: 0.4s;
+}
+
+/* Hover Effects */
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-item:hover .overlay {
+    bottom: 0;
+}
+
+.overlay h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.overlay p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* gallery Section end */
+
+/* contact Section start */
+
+.contact .title {
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+
+h3 {
+    color: #000000;
+    font-size: 18px;
+    font-family: "open sans";
+}
+
+.conact h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 50px;
+}
+
+.title span {
+    color: #ce1212;
+}
+
+/* Map */
+.map iframe {
+    width: 100%;
+    height: 350px;
+    border: none;
+}
+
+/* Info Boxes */
+
+.info-box {
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    padding: 25px;
+    border-radius: 8px;
+    height: 100%;
+    flex: 1 1 45%;
+    min-height: 120px;
+}
+
+.info-box .icon {
+    background: #ce1212;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    font-size: 22px;
+}
+
+.info-box h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.info-box p {
+    margin: 0;
+    color: #000000;
+}
+
+
+
+/* Form */
+.contact-form {
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+}
+
+.contact-form textarea {
+    height: 160px;
+    resize: none;
+}
+
+.contact-form button {
+    background: #e61414;
+    color: white;
+    border: none;
+    padding: 15px 45px;
+    border-radius: 30px;
+    font-size: 16px;
+    display: block;
+    margin: 20px auto 0;
+    cursor: default;
+    transition: none;
+}
+
+
+
+/* Title */
+.title {
+    text-align: center;
+    flex-direction: column;
+}
+
+.title span {
+    color: #e16;
+}
+
+/* contact Section end */
+
+
+/* footer Section start */
+.footer {
+    background-image: url(../images/textured-metal-background.jpg);
+    color: #fff;
+    padding: 80px 0 5px;
+    font-family: 'Open Sans', sans-serif;
+}
+
+
+.logo-h2-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.footer-logo {
+    width: 60px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.footer-site-name {
+    font-size: 24px;
+    color: #ffffff;
+    margin: 0;
+    font-weight: 700;
+    font-family: "open sans";
+}
+
+.social-line {
+    border: 0.5px solid #fff;
+    margin-top: 10px;
+    width: 220px;
+}
+
+.footer p {
+    font-size: 18px;
+    color: #ffffff;
+    line-height: 1.6;
+    margin: 20px 0px;
+}
+
+.footer h5 {
+    font-size: 22px;
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-weight: 600;
+    padding: 10px;
+}
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer ul li {
+    margin-bottom: 15px;
+}
+
+.footer ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.footer ul li a:hover {
+    transform: translateX(5px);
+}
+
+.footer .social-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.footer .social-links a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    color: #ffffff;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+
+
+.footer .newsletter {
+    display: flex;
+    margin-top: 10px;
+
+}
+
+.footer .newsletter input {
+    padding: 10px 12px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    margin-right: 5px;
+}
+
+.footer .newsletter button {
+    padding: 10px;
+    background-color: #e61414;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+
+
+
+.red-icon {
+    color: #ce1212;
+    margin-right: 10px;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .footer .footer-col {
+        margin-bottom: 30px;
+    }
+
+    .footer .social-links {
+        justify-content: flex-start;
+    }
+
+    .footer .newsletter {
+        flex-direction: column;
+    }
+
+    .footer .newsletter input {
+        margin: 0 0 10px 0;
+    }
+}
+
+/* footer Section end */
+
+
+
+
+
+
+
+
+
+
+
+
+/* =================== Responsive Fixes =================== */
+
+/* Containers & Sections */
+@media (max-width: 1199px) {
+    .container {
+        width: 85%;
+    }
+}
+
+@media (max-width: 991px) {
+    .container {
+        width: 90%;
+    }
+
+    /* Home Section */
+    .home .row {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .home-text h1 {
+        font-size: 50px;
+    }
+
+    .btns-group {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    /* Chefs Section */
+    .chefs-grid {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    /* Gallery Section */
+    .gallery-grid {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .gallery-column {
+        flex: 1 1 100%;
+    }
+
+    /* Contact Section */
+    .info-box {
+        flex: 1 1 48%;
+        margin-bottom: 20px;
+    }
+
+    .contact-form {
+        width: 100%;
+        padding: 30px;
+    }
+
+    .map iframe {
+        height: 300px;
+    }
+}
+
+@media (max-width: 767px) {
+    .home-text h1 {
+        font-size: 40px;
+    }
+
+    .home-text p {
+        font-size: 18px;
+    }
+
+    .btn-primary {
+        padding: 8px 18px;
+        font-size: 15px;
+    }
+
+    .video-btn .video-text {
+        font-size: 16px;
+    }
+
+    /* Chefs */
+    .chef-card {
+        width: 90%;
+    }
+
+    .chef-info h3 {
+        font-size: 18px;
+    }
+
+    .chef-info p {
+        font-size: 16px;
+    }
+
+    /* Contact */
+    .info-box {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 575px) {
+
+    /* Home Section */
+    .home-text h1 {
+        font-size: 32px;
+    }
+
+    .home-text p {
+        font-size: 16px;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+
+    /* Chefs Section */
+    .chefs-grid {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .chef-card {
+        width: 95%;
+    }
+
+    .social-bar {
+        right: 10px;
+        bottom: 10px;
+        top: auto;
+        flex-direction: row;
+    }
+
+    .social-bar a {
+        width: 35px;
+        height: 35px;
+    }
+
+    /* Gallery Section */
+    .gallery-item {
+        height: auto;
+    }
+
+    .gallery-item img {
+        height: auto;
+    }
+
+    /* Contact Section */
+    .contact-form {
+        padding: 20px;
+    }
+
+    .map iframe {
+        height: 250px;
+    }
+
+    .info-box {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-text h1 {
+        font-size: 28px;
+    }
+
+    .home-text p {
+        font-size: 14px;
+    }
+
+    .btn-primary {
+        font-size: 14px;
+        padding: 7px 15px;
+    }
+
+    h3 {
+        font-size: 16px;
+    }
+
+    .section-title h2 {
+        font-size: 32px;
+    }
+}
